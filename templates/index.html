@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Salary Prediction</title>
+  <style>
+    body {
+      background-color: #f7f8fc;
+      font-family: Arial;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    h2 {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Salary Predictor</h2>
+    <form action="/predict" method="post">
+      <input type="number" name="experience" placeholder="Enter Experience (years)" required><br>
+      <input type="number" name="age" placeholder="Enter Age" required><br>
+      <button type="submit">Predict Salary</button>
+    </form>
+
+    {% if prediction_text %}
+      <h3 style="margin-top:15px;">{{ prediction_text }}</h3>
+    {% endif %}
+  </div>
+</body>
+</html>
